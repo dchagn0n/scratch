@@ -1,0 +1,230 @@
+\documentclass{article}
+\usepackage{booktabs}
+\usepackage{graphicx} % Required for inserting images
+
+\usepackage{geometry}
+\geometry{left=30mm,right=30mm,%
+bindingoffset=0mm, top=30mm,bottom=30mm}
+\usepackage{hyperref}
+
+\tolerance=1
+\emergencystretch=\maxdimen
+\hyphenpenalty=10000
+\hbadness=10000
+% Chargement manuel de packages (pas déjà chargés par la classe yathesis)
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{kpfonts}
+\usepackage{booktabs}
+\usepackage{siunitx}
+\usepackage{pgfplots}
+\usepackage{caption}
+\usepackage{listings}
+\usepackage{longtable}
+\usepackage{microtype}
+\usepackage{float}
+\usepackage{placeins}
+\usepackage{rotating}
+\usepackage{varioref}
+\usepackage[xindy,quiet]{imakeidx}
+\usepackage[autostyle]{csquotes}
+\usepackage[backend=biber,safeinputenc,sorting=none,maxnames=99,language=english]{biblatex} 
+%sorting=ydnt
+\DefineBibliographyStrings{french}{
+  and = {and},
+}
+%\bibliographystyle{unsrt}
+\usepackage{hyperref}
+\hypersetup{
+    colorlinks = true,
+    linkbordercolor = {white},
+    linkcolor = {blue},
+    citecolor = {blue},
+    menucolor = {black},
+    urlcolor = {black}
+}
+\usepackage{amsthm,amsmath,amsfonts,amssymb}
+\usepackage[xindy,acronyms,symbols]{glossaries}
+\usepackage[bb=dsserif]{mathalpha}
+\usepackage{bm}
+\usepackage[linesnumbered,algoruled,vlined, english]{algorithm2e}
+\usepackage{multirow} %multi-row cells in a table
+\usepackage{makecell} % case sur plusieurs lignes dans tabular
+\usepackage{subcaption}
+\usepackage[normalem]{ulem}
+\usepackage{fncychap}
+%\usepackage{minitoc}
+\let\unit\relax
+\usepackage{chronology}
+\usepackage{rotating}
+\usepackage[n, operators, advantage, sets, adversary, landau, probability, notions, logic, ff, mm, primitives, events, complexity, asymptotics, keys]{cryptocode}
+\usepackage{tabularx}
+\usepackage{mathtools}
+\usepackage{sansmath}
+\usepackage{extarrows}
+
+\usepackage{diagbox}
+\usepackage{fontawesome5}
+
+\usepackage{graphicx} % Required for inserting image
+
+\usepackage{tikz}
+\usetikzlibrary {arrows.meta,bending, positioning, shapes, shapes.multipart, calc, shapes.geometric, arrows, shapes.symbols, shapes.callouts, matrix,fit, backgrounds}
+
+\setlength {\marginparwidth }{2cm} 
+\usepackage{todonotes}
+\usepackage{xcolor}
+
+% color definition
+\definecolor{darkWhite}{rgb}{0.94,0.94,0.94}
+\definecolor{deepblue}{rgb}{0,0,0.5}
+\definecolor{deepred}{rgb}{0.6,0,0}
+\definecolor{deepgreen}{rgb}{0,0.5,0}
+\definecolor{deeppurple}{rgb}{0.38,0.18,0.42}
+\definecolor{achro_beige}{RGB}{219,216,199}
+\definecolor{achro_orange}{RGB}{202,163,134}
+\definecolor{achro_red}{RGB}{133,74,76}
+\definecolor{achro_blue}{RGB}{68,119,148}
+\definecolor{achro_black}{RGB}{48,49,54}
+\definecolor{detour_orange}{HTML}{D55E00}
+\definecolor{direct_blue}{HTML}{56B4E9}
+
+
+\RequirePackage{etex}
+\usepackage{mwe}
+\geometry{margin={2.3cm,3cm}, bindingoffset=0.5in}
+
+
+\addbibresource{auxiliaires/bibliographie.bib}
+
+\input{configuration/macros}
+%
+
+
+\title{Variable-Rate Parasite Traffic Model}
+\author{Dorine Chagnon }
+%\date{Décembre 2026}
+
+\begin{document}
+
+%\maketitle
+
+
+\section*{Features Description}
+\label{subsubsec:featuredescription}
+%%{\color{red}Insérer ici un paragraphe et un tableau récapitulant toutes les features.}
+
+%% partie non retouchée %%
+We analyze an expressive set of delay dynamics features rather than a single mean shift. The feature set covers median and median absolute deviation, interquartile range and high percentiles, skewness, short term and long term autocorrelation. %, burstiness and run length, and multi scale trends over sliding windows
+% (see Table~\ref{table:delayfeature})
+All these features are described in the next paragraphs.
+
+\textbf{Statistics of position and dispersion} describe key characteristics of a dataset. Position measures, such as the mean and median, %and mode, 
+indicate where the centre or typical value of the data lies. In contrast, dispersion measures such as the range, variance, and standard deviation, show how widely the data are distributed around that central value. Together, these statistics help to understand both the typical value in a dataset and how much the values vary from one another. The following statistics are created in our simulation:
+\begin{itemize}
+    \item \textsf{fmedian\_delay} and \textsf{fmean\_delay} are the median and the mean of delays of a flow of packets respectively.
+    \item \textsf{fmeanTRIM10\_delay} is the $10\%$ trimmed arithmetic mean of delays of a flow of packets.
+    \item \textsf{fmad\_delay} is the median of the absolute deviation (MAD): the median of the absolute deviations of the delays from the flow median, scaled by the usual consistency constant of $1.4826$ so that it estimates the standard deviation under normality. Being based on medians rather than means, it is robust to outliers.
+    \item \textsf{fsd\_delay} is the standard deviation of delays in a flow of packets.
+    \item \textsf{fsderror\_delay} is the standard error of the mean delay: $\textsf{fsd\_delay} / \sqrt{n}$, with $n$ the size of the flow.
+    \item \textsf{fQ005\_delay}, \textsf{fFstQ\_delay}, \textsf{fTrdQ\_delay}, \textsf{fQ095\_delay} are the delay quantiles $0.05$, $0.25$, $0.75$, $0.95$ respectively. 
+    \item \textsf{fIQR\_delay} and \textsf{fQ095\_Q005} are interquantile ranges where 
+    $\textsf{fIQR\_delay}~ =~~\textsf{fTrdQ\_delay}~ - ~\textsf{fFstQ\_delay}$ and 
+    
+    \noindent
+    $\textsf{fQ095\_Q005}~ = ~\textsf{fQ095\_delay}~ - ~\textsf{fQ005\_delay}$.
+    \item \textsf{fCV\_delay} is the coefficient of variation delay equals to $\frac{\textsf{fsd\_delay}}{\textsf{fmean\_delay}}$.
+    \item \textsf{fmin\_delay} and \textsf{fmax\_delay} are the minimum and the maximum delay of a flow of packets respectively. 
+\end{itemize}
+
+The \textbf{distributional shape}  characterises the arrangement of delay values around their central tendency. Two aspects are particularly informative: 
+\begin{itemize}
+    \item skewness (coded by \textsf{fskew\_delay}) is a measure of the asymmetry of the probability distribution of delays about its mean. It indicates whether delays tend to accumulate on one side of the distribution. For example, a positive skew suggests many small delays with a few large spikes.
+    \item kurtosis (coded by \textsf{fkurtosis\_delay}) is the size of the tails in a distribution. %It captures the weight of the distribution’s tails compared to a Gaussian reference. 
+    High kurtosis typically reflects occasional but severe delay events, while low kurtosis indicates a more uniform spread.
+\end{itemize}
+There is also the Hill index that estimates the tail parameter of a heavy-tailed distribution. It is coded by \textsf{fhill} and determined with $mean\left(\frac{1}{k}\sum_{j=1}^k\left[ln(x_{(n-j+1)})-ln(x_{(n-k)}\right]\right)$ where $x_{(i)}$ are the $k= \sqrt{n}$ greater delays of the flow of size $n$.
+Together, these measures help to distinguish regular operating conditions from those influenced by congestion, queue build-up, or abnormal routing behaviour.
+
+The \textbf{temporal-dependence variables} capture how delay fluctuates over time in a network stream. 
+\begin{itemize}
+    \item Jitter measures the variation in one-way delay between consecutive packets, revealing unstable transmission patterns.  It is coded by \textsf{fsd\_diff\_delay} and is the standard deviation of successive difference of delays: $sd\left(\{\textsf{delay}_i - \textsf{delay}_{i-1}\}_{i=2}^{n}\right)$ %$sd(\textsf{delay}_{2:n}-\textsf{delay}_{1:(n-1)})$ 
+    where $n$ is the size of the flow of packets.
+    \item The mean absolute successive difference (coded by \textsf{fMASD\_delay}) provides a simple estimate of average delay changes between adjacent packets, \textit{i.e.} measures how much the delay varies from one packet to the next. It is determined with $\frac{1}{n-1}\sum_{i=2}^{n}{\left|\textsf{delay}_i - \textsf{delay}_{i-1}\right|}$ with $n$ the size of the flow of packets.
+    \item The root mean square jitter (coded by \textsf{fRMSJ\_delay}) emphasizes larger delay deviations by squaring differences before averaging. It is similar to MASD, but it places more emphasize on large variations. It is determined with $\sqrt{\frac{1}{n-1}\sum_{i=2}^{n}{\left(\textsf{delay}_i - \textsf{delay}_{i-1}\right)^2}}$ where $n$ is the size of the flow of packets.
+    \item Positive (resp.~Negative) instantaneous packet delay variation, \textit{i.e.} delay variation between  consecutive packets: $mean\left(\left\{max(0,\textsf{delay}_i - \textsf{delay}_{i-1}\right\}_{i=2}^{n}\right)$  (resp.~$mean\left(\left\{max(0,\textsf{delay}_{i-1} - \textsf{delay}_{i}\right\}_{i=2}^{n}\right)$). Positive IPDV indicates additional delays (positive jitter), \textit{i.e.} reflects cases where the delay increases from one packet to the next while negative IPDV indicates that the packet arrived faster than the previous one (negative jitter), \textit{i.e.} delay reductions.
+\end{itemize}
+Together, these metrics describe short-term delay dynamics and help identify irregular or unstable network behavior.
+
+\textbf{Autocorrelation metrics} describe how a time series of delays relates to its own past values within a flow. 
+\begin{itemize}
+    \item \textsf{facf\_lag0} represents the trivial self-correlation at lag $0$, always equal to $1$.
+    \item \textsf{facf\_lag1} through \textsf{facf\_lag10} measure how strongly the series correlates with versions of itself shifted by $1$ to $10$ time steps, revealing periodicity or persistence in delay patterns (for example, whether high delays tend to follow other high delays).
+    \item \textsf{facf\_sum} aggregates these coefficients to provide a compact indicator of overall temporal dependence: $\sum_{i = 1}^{10}{\textsf{facf\_lag}i}$.
+\end{itemize}
+   Together, these values show how much of the current behavior is explained by past observations.%, a most enlightening property when diagnosing network anomalies.
+
+The following variables summarize a simple linear regression of delay as a function of packet size: delay$ = $ \textsf{alpha\_hat} $+$ \textsf{beta\_hat} $\times$ packet\_length $+$ eps.
+\begin{itemize}
+    \item \textsf{alpha\_hat} represents the estimated intercept, describing the baseline delay when the packet size is zero. It corresponds to the propagation delay.
+    \item \textsf{beta\_hat} is the estimated slope, indicating how much delay increases per unit of size.% (for example, additional milliseconds per byte). 
+    \item \textsf{r2} is the coefficient of determination. It quantifies how well the regression explains the observed variability in delay, with higher values reflecting a stronger linear relationship. 
+    \item \textsf{sigma\_eps} estimates the standard deviation of the residuals (eps), capturing the remaining variability not explained by the model.
+\end{itemize}
+Together, these parameters characterize the strength and form of the delay $\sim$ packet\_length dependence.
+
+
+\textbf{Queue estimation metrics} provide insight into traffic congestion and router performance. 
+\begin{itemize}
+    \item \textsf{delay} is the difference between the arrival time of the last packet and the start time of the first packet in a flow. It is the delay duration of a flow.
+    \item \textsf{lambda\_hat} estimates the arrival rate of packets to the queue: $\frac{n-1}{\textsf{delay}\text{ of the flow}}$ where $n$ is the size of the flow.
+    \item \textsf{rho\_tilde} represents the estimated utilization of the queue: \textsf{lambda\_hat} $\times$ \textsf{beta\_hat} $\times$ packet\_length.
+    \item \textsf{duty} estimates the proportion of time the queue is occupied and actively transmitting packets. It is computed exclusively from the per-packet emission ($t_i^{\mathrm{tx}}$) and reception ($t_i^{\mathrm{rx}}$) timestamps available at the trusted endpoints: the transit intervals $[t_i^{\mathrm{tx}}, t_i^{\mathrm{rx}}]$ of the packets are merged, and the total merged in-transit time is divided by the flow time span. It thus acts as an endpoint-side proxy for queue occupancy along the path, without requiring any access to the internal state of the routers.
+    \item \textsf{run\_max} records the longest of these merged in-transit intervals, \textit{i.e.} the maximum consecutive period during which at least one packet of the flow is in flight and where the queue is not empty. 
+    %records the maximum consecutive busy period, \textit{i.e.} where the queue is not empty. 
+    Like \textsf{duty}, it is derived solely from endpoint timestamps.
+\end{itemize}
+Collectively, these variables characterize queue dynamics. %, helping to identify congestion patterns and potential bottlenecks in the network.
+
+\textbf{Delay-drift metrics} capture slow, progressive changes in packet delay over time. 
+\begin{itemize}
+    \item \textsf{fslope\_t} estimates the linear trend of the delay series, indicating whether delays gradually increase or decrease: slope of $\textsf{delay}_i$ versus index $i$.
+    \item \textsf{fCUSUM\_max} reflects the most significant local drift in the delays series of a flow: with $S_i = S_{i-1} + \textsf{delay}_i - mean(\textsf{delay})$, 
+    
+    \noindent
+    \textsf{fCUSUM\_max}~$ =  max_{i=1, ..., n}(max(0, S_i ))$. %strongest cumulative deviation from the mean delay, making it effective for detecting abrupt shifts caused by an introduced flow or other disturbances.
+    \item \textsf{fearly\_diff} measures the difference between early and later medians delay, highlighting long-term drift.
+\end{itemize}   
+Together, these variables reveal whether the delay remains stable or evolves in a way that might signal emerging congestion or abnormal network behavior.
+
+\textbf{Spectral features} describe how delay variations distribute across frequencies. 
+\begin{itemize}
+    \item \textsf{fSpec\_peak\_freq} identifies the dominant frequency in the discrete spectrum, revealing periodic behaviors in the delay signal (for instance, recurring bursts or oscillations). It is the dominant oscillation rate in the delay sequence: $\argmax_{\Delta_k} P(\Delta_k)$ with $\Delta_k = \{\textsf{delay}_k - \textsf{delay}_{k-1}\}$ for $k \in \{2, ..., n\}$ and $P(\Delta_k) = |FFT(\Delta_k)|^2$ with $FFT$ the fast discrete Fourier transform.
+    \item \textsf{fSpec\_entropy} measures the spectral entropy, which quantifies how dispersed or concentrated the spectral power is: low entropy indicates a clear dominant pattern, while high entropy suggests more irregular or noisy dynamics: $-\sum_{k=1}^n\left(p_k \log(p_k) \right)$ where $p_k = \frac{P(\Delta_k)}{\sum_{i= 1}^n \left(P(\Delta_i)\right)}$.
+\end{itemize}  
+Together, these features capture the underlying rhythmic structure, if any, of the delay process.
+
+
+The following variables quantify how current delay behavior \textbf{deviates from a reference baseline}. 
+\begin{itemize}
+    \item \textsf{d\_alpha} measures the change in the propagation delay: \textsf{alpha\_hat} $-$ alpha\_base where alpha\_base $= median\left(\left\{\textsf{alpha\_hat}_i\right\}_{i=1}^{l_{train}}\right)$ and $l_{train}$ is the size of the training set.
+    \item  \textsf{d\_masd} reflects the difference in short-term variability based on successive delay differences: \textsf{fMASD\_delay} $-$ jitter\_base where \\ \text{jitter\_base}~$ = median\left(\left\{\text{fMASD\_delay}_i\right\}_{i=1}^{l_{train}}\right)$.
+    \item \textsf{d\_cv} captures the relative change in variability through the coefficient of variation: \textsf{fCV\_delay} $-$ cv\_base where cv\_base~$ =  median\left(\left\{\textsf{fCV\_delay}_i\right\}_{i=1}^{l_{train}}\right)$. 
+    \item \textsf{d\_beta} represents the shift in the \textsf{delay} $\sim$ packet\_length relationship obtained from a linear model: \textsf{beta\_hat}  $-$ beta\_base where beta\_base $= median\left(\left\{\textsf{beta\_hat}_i\right\}_{i=1}^{l_{train}}\right)$.
+\end{itemize}  
+Together, these indicators show how far the present conditions stray from the expected baseline dynamics, allowing rapid detection of abnormal patterns.
+%}
+
+More features linked to the simulation parameters are used for the analysis: %such as the packet length, the sending time, the size of the flow. 
+%{\color{red}
+\begin{itemize}
+    \item t\_start is the sending time of the packet or the sending time of the first packet of the flow depending on whether the analysis is done on packets or on flows.
+    \item  t\_end is the arrival time of the packet or the arrival time of the last packet of the flow depending on whether the analysis is done on packets or on flows.
+    \item flow\_size is the number of packets among a flow.
+    \item packet\_length is the size of packet or the average size of a packet in a flow (in bits).
+    \item attacked is the indication whether the flow is detoured ($1$) or benign ($0$).
+\end{itemize}
+%}
+
+
+\end{document}
